@@ -7,7 +7,32 @@
 <meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote, Affirm, Loop, and Queue. Each does one thing well and nudges you at the right moment." />
 <meta name="theme-color" content="#f5f6f8" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5f6f8'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23b30e1c'/%3E%3C/svg%3E" />
+<meta name="author" content="everydayapps" />
+<link rel="canonical" href="https://everydayapps.dev/" />
+<meta name="robots" content="index, follow" />
+
+<!-- icons -->
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- open graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="everydayapps" />
+<meta property="og:url" content="https://everydayapps.dev/" />
+<meta property="og:title" content="everydayapps — apps that solve everyday problems" />
+<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote, Affirm, Loop, and Queue. Each does one thing well and nudges you at the right moment." />
+<meta property="og:image" content="https://everydayapps.dev/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="everydayapps — apps that solve everyday problems" />
+
+<!-- twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="everydayapps — apps that solve everyday problems" />
+<meta name="twitter:description" content="Small apps that solve everyday problems, simply. Quote, Affirm, Loop, and Queue." />
+<meta name="twitter:image" content="https://everydayapps.dev/og-image.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,7 +74,7 @@
   a{color:inherit;text-decoration:none;}
   ::selection{background:#12161d;color:#f5f6f8;}
 
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(28px,4.5vw,48px);}
 
   /* ---------- status bar ---------- */
   .statusbar{
@@ -63,11 +88,7 @@
     height:46px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;
   }
   .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);}
-  .brand__dot{width:9px;height:9px;border-radius:50%;background:var(--ink);position:relative;}
-  .brand__dot::after{
-    content:"";position:absolute;top:-2px;right:-3px;width:5px;height:5px;border-radius:50%;
-    background:var(--loop);border:1.5px solid color-mix(in srgb,var(--paper) 82%,white);
-  }
+  .brand__mark{width:16px;height:16px;display:block;flex:none;}
   .status__right{display:inline-flex;align-items:center;gap:12px;color:var(--muted);}
   .signal{display:inline-flex;align-items:flex-end;gap:2px;height:11px;}
   .signal i{width:3px;background:var(--faint);border-radius:1px;display:block;}
@@ -77,7 +98,7 @@
   #clock{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;}
 
   /* ---------- hero ---------- */
-  .hero{padding:84px 0 52px;}
+  .hero{padding-block:84px 52px;}
   .eyebrow{
     font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;
     text-transform:uppercase;color:var(--faint);margin:0 0 26px;
@@ -195,7 +216,7 @@
   .nudge--quote{--accent:var(--quote);}
 
   /* ---------- footer ---------- */
-  .foot{border-top:1px solid var(--line);margin-top:34px;padding:34px 0 54px;}
+  .foot{border-top:1px solid var(--line);margin-top:34px;padding-block:34px 54px;}
   .foot__lead{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.02em;margin:0 0 10px;}
   .foot__stack{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);
     line-height:1.7;margin:0 0 22px;max-width:60ch;}
@@ -210,7 +231,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:720px){
-    .hero{padding:54px 0 38px;}
+    .hero{padding-block:54px 38px;}
     .deck{grid-template-columns:1fr;}
     .nudge{min-height:0;}
   }
@@ -224,12 +245,44 @@
     .nudge.reveal.in{transition-delay:calc(var(--i) * 95ms);}
   }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://everydayapps.dev/#org",
+      "name": "everydayapps",
+      "url": "https://everydayapps.dev/",
+      "email": "hello@everydayapps.dev",
+      "logo": "https://everydayapps.dev/icon-512.png",
+      "image": "https://everydayapps.dev/og-image.png",
+      "description": "Small apps that solve everyday problems, simply.",
+      "sameAs": [
+        "https://whatiquoted.com",
+        "https://nudgemyaffirmation.com",
+        "https://updatesonloop.com",
+        "https://managemyqueue.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://everydayapps.dev/#website",
+      "url": "https://everydayapps.dev/",
+      "name": "everydayapps",
+      "description": "Small apps that solve everyday problems, simply.",
+      "publisher": { "@id": "https://everydayapps.dev/#org" }
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
   <header class="statusbar">
     <div class="wrap statusbar__row">
-      <span class="brand"><span class="brand__dot" aria-hidden="true"></span>everydayapps</span>
+      <span class="brand"><svg class="brand__mark" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><mask id="brand-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><circle cx="256" cy="256" r="256" fill="#fff"/><circle cx="426" cy="87" r="99" fill="#000"/></mask><circle cx="256" cy="256" r="256" fill="currentColor" mask="url(#brand-bite)"/><circle cx="426" cy="87" r="69" fill="#b30e1c"/></svg>everydayapps</span>
       <span class="status__right">
         <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>
         <span id="clock">—</span>

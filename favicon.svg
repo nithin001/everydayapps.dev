@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="114" ry="114" fill="#f5f6f8"/>
+  <g transform="translate(256 256) scale(0.74) translate(-256 -256)">
+    <mask id="b" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <circle cx="256" cy="256" r="256" fill="#fff"/>
+      <circle cx="426" cy="87" r="99" fill="#000"/>
+    </mask>
+    <circle cx="256" cy="256" r="256" fill="#13161d" mask="url(#b)"/>
+    <circle cx="426" cy="87" r="69" fill="#b30e1c"/>
+  </g>
+</svg>

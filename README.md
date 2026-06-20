@@ -6,7 +6,13 @@ Landing page for **everydayapps** — small apps that solve everyday problems, s
 
 ## What's here
 
-A single, self-contained `index.html` — no build step, no dependencies, no framework. Open the file directly in a browser, or serve the folder with any static server.
+`index.html` — a self-contained page with no build step, no dependencies, no framework. Alongside it sit the static brand assets, all derived from the logo:
+
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` — full favicon set
+- `site.webmanifest` — PWA / Android metadata
+- `og-image.png` — 1200×630 social share card (Open Graph / Twitter)
+
+Open `index.html` directly in a browser, or serve the folder with any static server.
 
 ```sh
 # preview locally (optional)
