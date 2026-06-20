@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>everydayapps — apps that solve everyday problems</title>
+<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote, Affirm, Loop, and Queue. Each does one thing well and nudges you at the right moment." />
+<meta name="theme-color" content="#f5f6f8" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312161d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5f6f8'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23b30e1c'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --paper:#f5f6f8;
+    --surface:#ffffff;
+    --ink:#12161d;
+    --muted:#5d6776;
+    --faint:#8b94a2;
+    --line:#e6e9ef;
+    --line-strong:#d7dce4;
+
+    --affirm:#7c3aed;
+    --loop:#b30e1c;
+    --queue:#4338ca;
+    --quote:#0e9f6e;
+
+    --maxw:1080px;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:"Bricolage Grotesque",var(--sans);
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:#12161d;color:#f5f6f8;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- status bar ---------- */
+  .statusbar{
+    border-bottom:1px solid var(--line);
+    background:color-mix(in srgb, var(--paper) 82%, white);
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:saturate(1.2);
+  }
+  .statusbar__row{
+    display:flex;align-items:center;justify-content:space-between;
+    height:46px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  }
+  .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);}
+  .brand__dot{width:9px;height:9px;border-radius:50%;background:var(--ink);position:relative;}
+  .brand__dot::after{
+    content:"";position:absolute;top:-2px;right:-3px;width:5px;height:5px;border-radius:50%;
+    background:var(--loop);border:1.5px solid color-mix(in srgb,var(--paper) 82%,white);
+  }
+  .status__right{display:inline-flex;align-items:center;gap:12px;color:var(--muted);}
+  .signal{display:inline-flex;align-items:flex-end;gap:2px;height:11px;}
+  .signal i{width:3px;background:var(--faint);border-radius:1px;display:block;}
+  .signal i:nth-child(1){height:4px;}
+  .signal i:nth-child(2){height:7px;}
+  .signal i:nth-child(3){height:11px;}
+  #clock{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 52px;}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);margin:0 0 26px;
+  }
+  .eyebrow b{color:var(--loop);font-weight:700;}
+  .headline{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(2.5rem,7.4vw,5rem);line-height:.96;letter-spacing:-.035em;
+    margin:0;max-width:14ch;
+  }
+  .headline em{font-style:normal;color:var(--muted);}
+  .lede{
+    font-size:clamp(1.05rem,2.1vw,1.22rem);line-height:1.5;color:var(--muted);
+    max-width:46ch;margin:26px 0 0;
+  }
+  .lede b{color:var(--ink);font-weight:600;}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0;padding:0;list-style:none;}
+  .tags li{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line-strong);border-radius:6px;
+    padding:7px 11px 6px;background:var(--surface);
+  }
+
+  /* ---------- section label ---------- */
+  .deck-label{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    border-top:1px solid var(--line);padding:18px 0 0;margin:8px 0 22px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .deck-label .l{color:var(--ink);font-weight:700;}
+  .deck-label .r{color:var(--faint);}
+
+  /* ---------- the nudges ---------- */
+  .deck{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+    padding-bottom:18px;
+  }
+  .nudge{
+    --card-bg:var(--surface);--card-line:var(--line);--card-ink:var(--ink);
+    --card-muted:var(--muted);--card-faint:var(--faint);--card-rule:var(--line);
+    position:relative;display:flex;flex-direction:column;min-height:230px;
+    background:var(--card-bg);border:1px solid var(--card-line);border-radius:16px;
+    padding:20px 22px 16px;color:var(--card-ink);
+    transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s ease;
+  }
+  .nudge::before{
+    content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;
+    background:var(--accent);opacity:.85;
+  }
+  .nudge:hover,.nudge:focus-visible{transform:translateY(-4px);border-color:var(--accent);}
+  .nudge:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .nudge__head{display:flex;align-items:center;gap:11px;margin-bottom:16px;}
+  .nudge__icon{
+    flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--accent) 14%,var(--card-bg));color:var(--accent);
+  }
+  .nudge__icon svg{width:19px;height:19px;display:block;}
+  .nudge__app{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--card-ink);line-height:1.2;}
+  .nudge__sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--card-faint);
+    text-transform:uppercase;margin-top:2px;}
+  .nudge__time{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--card-faint);
+    letter-spacing:.04em;white-space:nowrap;padding-left:8px;}
+
+  .nudge__body{flex:1 1 auto;}
+  .nudge__title{font-size:.92rem;font-weight:600;color:var(--card-ink);margin:0 0 6px;}
+  .nudge__msg{font-size:1.02rem;line-height:1.4;color:var(--card-muted);margin:0;}
+
+  /* affirm: the affirmation reads as a quiet quote */
+  .affirmation{font-family:var(--display);font-weight:600;font-size:1.34rem;line-height:1.28;
+    letter-spacing:-.01em;color:var(--card-ink);margin:2px 0 0;}
+
+  /* queue: the glanceable live number */
+  .serving{display:flex;align-items:flex-end;gap:14px;margin-top:2px;}
+  .serving__num{font-family:var(--mono);font-weight:700;font-size:clamp(2.6rem,7vw,3.4rem);
+    line-height:.85;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--card-ink);}
+  .serving__meta{padding-bottom:5px;}
+  .serving__lab{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--card-faint);display:block;}
+  .ticket{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--accent);
+    font-weight:500;margin-top:9px;}
+
+  /* quote: stage chip + amount */
+  .row-amt{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  .chip{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card-bg));
+    border-radius:6px;padding:5px 8px 4px;}
+  .amt{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--card-ink);
+    font-variant-numeric:tabular-nums;}
+  .amt span{color:var(--card-faint);}
+
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--card-muted);}
+  .pill b{color:var(--accent);font-weight:700;}
+
+  .nudge__foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border-top:1px solid var(--card-rule);margin-top:16px;padding-top:13px;
+  }
+  .nudge__url{font-family:var(--mono);font-size:12px;letter-spacing:.01em;color:var(--accent);font-weight:500;}
+  .nudge__go{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--card-faint);display:inline-flex;align-items:center;gap:7px;}
+  .nudge__arrow{transition:transform .22s cubic-bezier(.2,.7,.2,1);display:inline-block;}
+  .nudge:hover .nudge__arrow,.nudge:focus-visible .nudge__arrow{transform:translateX(4px);}
+
+  /* affirm dark card */
+  .nudge--affirm{
+    --card-bg:#141c2e;--card-line:#283350;--card-ink:#eaecff;--card-muted:#b7bfe2;
+    --card-faint:#7e88ad;--card-rule:#283350;--accent:#cbb6ff;
+  }
+  .nudge--loop{--accent:var(--loop);}
+  .nudge--queue{--accent:var(--queue);}
+  .nudge--quote{--accent:var(--quote);}
+
+  /* ---------- footer ---------- */
+  .foot{border-top:1px solid var(--line);margin-top:34px;padding:34px 0 54px;}
+  .foot__lead{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.02em;margin:0 0 10px;}
+  .foot__stack{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);
+    line-height:1.7;margin:0 0 22px;max-width:60ch;}
+  .foot__links{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0 0 22px;list-style:none;}
+  .foot__links a{font-family:var(--mono);font-size:12px;color:var(--ink);
+    border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:border-color .18s ease;}
+  .foot__links a:hover{border-color:var(--ink);}
+  .foot__contact{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 22px;}
+  .foot__contact a{color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:border-color .18s ease;}
+  .foot__contact a:hover{border-color:var(--ink);}
+  .foot__fine{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:720px){
+    .hero{padding:54px 0 38px;}
+    .deck{grid-template-columns:1fr;}
+    .nudge{min-height:0;}
+  }
+
+  /* ---------- motion: notifications arrive ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(16px);}
+    .reveal.in{opacity:1;transform:none;
+      transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);}
+    .nudge.reveal{transform:translateY(18px) scale(.99);}
+    .nudge.reveal.in{transition-delay:calc(var(--i) * 95ms);}
+  }
+</style>
+</head>
+
+<body>
+  <header class="statusbar">
+    <div class="wrap statusbar__row">
+      <span class="brand"><span class="brand__dot" aria-hidden="true"></span>everydayapps</span>
+      <span class="status__right">
+        <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="clock">—</span>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow reveal">Personal projects · <b>everyday problems</b></p>
+      <h1 class="headline reveal"><em>We build</em> everyday apps.</h1>
+      <p class="lede reveal">Small apps that solve <b>everyday problems, simply</b>. Each does one thing well and sends a single, well-timed nudge — then gets out of the way.</p>
+      <ul class="tags reveal">
+        <li>One job, done well</li>
+        <li>Nudges you in time</li>
+        <li>No sign-up</li>
+        <li>Lives on your phone</li>
+      </ul>
+    </section>
+
+    <section class="wrap" aria-label="The apps">
+      <div class="deck-label reveal">
+        <span class="l">Live now</span>
+        <span class="r">Tap one to open it →</span>
+      </div>
+
+      <div class="deck">
+
+        <!-- QUOTE -->
+        <a class="nudge nudge--quote reveal" style="--i:0" href="https://whatiquoted.com" target="_blank" rel="noopener" aria-label="Open Quote at whatiquoted.com">
+          <div class="nudge__head">
+            <span class="nudge__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 19V11M12 19V6M19 19v-5"/><path d="M3.5 19h17"/>
+              </svg>
+            </span>
+            <span>
+              <span class="nudge__app">Quote</span>
+              <span class="nudge__sub">Needs attention</span>
+            </span>
+            <span class="nudge__time">9 days</span>
+          </div>
+          <div class="nudge__body">
+            <p class="nudge__title">Quotation sent 9 days ago</p>
+            <p class="nudge__msg">This deal is going cold — chase it, or mark it lost.</p>
+            <div class="row-amt">
+              <span class="chip">Quotation sent</span>
+              <span class="amt">₹ 84,000 <span>· open</span></span>
+            </div>
+          </div>
+          <div class="nudge__foot">
+            <span class="nudge__url">whatiquoted.com</span>
+            <span class="nudge__go">Open <span class="nudge__arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- AFFIRM -->
+        <a class="nudge nudge--affirm reveal" style="--i:1" href="https://nudgemyaffirmation.com" target="_blank" rel="noopener" aria-label="Open Affirm at nudgemyaffirmation.com">
+          <div class="nudge__head">
+            <span class="nudge__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="4"/><path d="M12 4v2M5 7l1.3 1.3M19 7l-1.3 1.3M3 13h2M19 13h2"/><path d="M4 19h16"/>
+              </svg>
+            </span>
+            <span>
+              <span class="nudge__app">Affirm</span>
+              <span class="nudge__sub">Daily affirmation</span>
+            </span>
+            <span class="nudge__time">7:02 AM</span>
+          </div>
+          <div class="nudge__body">
+            <p class="nudge__title">Take a breath. Here's today's.</p>
+            <p class="affirmation">“I'm allowed to begin again.”</p>
+            <span class="pill"><b>●</b> tap to affirm</span>
+          </div>
+          <div class="nudge__foot">
+            <span class="nudge__url">nudgemyaffirmation.com</span>
+            <span class="nudge__go">Open <span class="nudge__arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- LOOP -->
+        <a class="nudge nudge--loop reveal" style="--i:2" href="https://updatesonloop.com" target="_blank" rel="noopener" aria-label="Open Loop at updatesonloop.com">
+          <div class="nudge__head">
+            <span class="nudge__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6 6 0 0 0 0 9M16.5 7.5a6 6 0 0 1 0 9"/><path d="M4.7 4.7a10 10 0 0 0 0 14.6M19.3 4.7a10 10 0 0 1 0 14.6"/>
+              </svg>
+            </span>
+            <span>
+              <span class="nudge__app">Loop</span>
+              <span class="nudge__sub">Maya · Japan trip</span>
+            </span>
+            <span class="nudge__time">2h ago</span>
+          </div>
+          <div class="nudge__body">
+            <p class="nudge__title">New update on the timeline</p>
+            <p class="nudge__msg">Made it to Kyoto — the ryokan looks right onto the river. 🚄</p>
+            <span class="pill"><b>🔔</b> 12 people notified</span>
+          </div>
+          <div class="nudge__foot">
+            <span class="nudge__url">updatesonloop.com</span>
+            <span class="nudge__go">Open <span class="nudge__arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- QUEUE -->
+        <a class="nudge nudge--queue reveal" style="--i:3" href="https://managemyqueue.com" target="_blank" rel="noopener" aria-label="Open Queue at managemyqueue.com">
+          <div class="nudge__head">
+            <span class="nudge__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 10h16"/><path d="M8 14h5"/><circle cx="16" cy="14.5" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span>
+              <span class="nudge__app">Queue</span>
+              <span class="nudge__sub">Dr. Rao's clinic</span>
+            </span>
+            <span class="nudge__time">now</span>
+          </div>
+          <div class="nudge__body">
+            <p class="nudge__title">You're next — head over.</p>
+            <div class="serving">
+              <span class="serving__num">47</span>
+              <span class="serving__meta">
+                <span class="serving__lab">Now serving</span>
+                <span class="serving__lab" style="margin-top:4px;color:var(--card-muted)">12 waiting</span>
+              </span>
+            </div>
+            <div class="ticket">Your ticket · 49 · 2 to go</div>
+          </div>
+          <div class="nudge__foot">
+            <span class="nudge__url">managemyqueue.com</span>
+            <span class="nudge__go">Open <span class="nudge__arrow">→</span></span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <footer class="foot wrap">
+      <p class="foot__lead reveal">Small things, made with care.</p>
+      <p class="foot__stack reveal">The same idea behind each one: take a single everyday problem, solve it cleanly, and nudge you at exactly the right moment — nothing more.</p>
+      <p class="foot__contact reveal">Get in touch — <a href="mailto:hello@everydayapps.dev">hello@everydayapps.dev</a></p>
+      <ul class="foot__links reveal">
+        <li><a href="https://whatiquoted.com" target="_blank" rel="noopener">whatiquoted.com</a></li>
+        <li><a href="https://nudgemyaffirmation.com" target="_blank" rel="noopener">nudgemyaffirmation.com</a></li>
+        <li><a href="https://updatesonloop.com" target="_blank" rel="noopener">updatesonloop.com</a></li>
+        <li><a href="https://managemyqueue.com" target="_blank" rel="noopener">managemyqueue.com</a></li>
+      </ul>
+      <p class="foot__fine">Personal projects · no trackers · no sign-up walls</p>
+    </footer>
+  </main>
+
+  <script>
+    // Lock-screen clock — reinforces "well-timed". Updates quietly, no ticking seconds.
+    (function () {
+      var el = document.getElementById("clock");
+      if (!el) return;
+      function paint() {
+        try {
+          var now = new Date();
+          var day = now.toLocaleDateString(undefined, { weekday: "short" }).toUpperCase();
+          var time = now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+          el.textContent = day + " · " + time;
+        } catch (e) {
+          el.textContent = "";
+        }
+      }
+      paint();
+      setInterval(paint, 15000);
+    })();
+
+    // Notifications arrive on scroll-in (and on load for what's already visible).
+    (function () {
+      var items = document.querySelectorAll(".reveal");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach(function (n) { n.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (n) { io.observe(n); });
+    })();
+  </script>
+</body>
+</html>
