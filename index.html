@@ -89,13 +89,6 @@
   }
   .brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);}
   .brand__mark{width:16px;height:16px;display:block;flex:none;}
-  .status__right{display:inline-flex;align-items:center;gap:12px;color:var(--muted);}
-  .signal{display:inline-flex;align-items:flex-end;gap:2px;height:11px;}
-  .signal i{width:3px;background:var(--faint);border-radius:1px;display:block;}
-  .signal i:nth-child(1){height:4px;}
-  .signal i:nth-child(2){height:7px;}
-  .signal i:nth-child(3){height:11px;}
-  #clock{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;}
 
   /* ---------- hero ---------- */
   .hero{padding-block:84px 52px;}
@@ -283,16 +276,12 @@
   <header class="statusbar">
     <div class="wrap statusbar__row">
       <span class="brand"><svg class="brand__mark" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><mask id="brand-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><circle cx="256" cy="256" r="256" fill="#fff"/><circle cx="426" cy="87" r="99" fill="#000"/></mask><circle cx="256" cy="256" r="256" fill="currentColor" mask="url(#brand-bite)"/><circle cx="426" cy="87" r="69" fill="#b30e1c"/></svg>everydayapps</span>
-      <span class="status__right">
-        <span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="clock">—</span>
-      </span>
     </div>
   </header>
 
   <main>
     <section class="hero wrap">
-      <p class="eyebrow reveal">Personal projects · <b>everyday problems</b></p>
+      <p class="eyebrow reveal">Apps for <b>everyday problems</b></p>
       <h1 class="headline reveal"><em>We build</em> everyday apps.</h1>
       <p class="lede reveal">Small apps that solve <b>everyday problems, simply</b>. Each does one thing well and sends a single, well-timed nudge — then gets out of the way.</p>
       <ul class="tags reveal">
@@ -433,29 +422,11 @@
         <li><a href="https://updatesonloop.com" target="_blank" rel="noopener">updatesonloop.com</a></li>
         <li><a href="https://managemyqueue.com" target="_blank" rel="noopener">managemyqueue.com</a></li>
       </ul>
-      <p class="foot__fine">Personal projects · no trackers · no sign-up walls</p>
+      <p class="foot__fine">No trackers · no sign-up walls</p>
     </footer>
   </main>
 
   <script>
-    // Lock-screen clock — reinforces "well-timed". Updates quietly, no ticking seconds.
-    (function () {
-      var el = document.getElementById("clock");
-      if (!el) return;
-      function paint() {
-        try {
-          var now = new Date();
-          var day = now.toLocaleDateString(undefined, { weekday: "short" }).toUpperCase();
-          var time = now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-          el.textContent = day + " · " + time;
-        } catch (e) {
-          el.textContent = "";
-        }
-      }
-      paint();
-      setInterval(paint, 15000);
-    })();
-
     // Notifications arrive on scroll-in (and on load for what's already visible).
     (function () {
       var items = document.querySelectorAll(".reveal");
