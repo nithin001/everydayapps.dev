@@ -39,6 +39,14 @@
       "excerpt": "A 10-minute walkthrough that takes Quote from an empty pipeline to a CRM that tracks every deal and nudges you before one goes cold.",
       "date": "2026-06-23",
       "readMinutes": 5
+    },
+    {
+      "app": "quote",
+      "slug": "fix-a-mistake",
+      "title": "How to fix a mistake on a deal",
+      "excerpt": "Typed the wrong amount or logged a payment twice? Edit, review, and archive a deal's history right from its timeline — without losing the original.",
+      "date": "2026-06-23",
+      "readMinutes": 4
     }
   ]
 }
