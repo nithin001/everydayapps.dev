@@ -5,3 +5,6 @@
 .vscode/
 .idea/
 *.swp
+
+# Local agent config / skills (never commit to this public repo)
+.claude/

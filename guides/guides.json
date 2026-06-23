@@ -1,0 +1,44 @@
+{
+  "_comment": "Single source of truth for the guides indexes. Edit this, then run `node guides/sync-indexes.mjs` to regenerate the cards, counts, by-app chips, and JSON-LD in the hub (/guides/) and each per-app index (/guides/<app>/). The article HTML pages themselves are hand-authored.",
+  "site": "https://everydayapps.dev",
+  "apps": {
+    "quote": {
+      "name": "Quote",
+      "logo": "/logos/quote.svg",
+      "url": "https://whatiquoted.com",
+      "category": "business",
+      "blurb": "Quote is a quote-to-cash CRM that tracks every deal and nudges you before one goes cold. These walkthroughs — with screenshots of every step — help you set it up and run it well."
+    },
+    "queue": {
+      "name": "Queue",
+      "logo": "/logos/queue.svg",
+      "url": "https://managemyqueue.com",
+      "category": "business",
+      "blurb": "Queue is a take-a-number line that nudges people at 3, 2, and you're next. These walkthroughs help you set it up and run a smooth line."
+    },
+    "affirm": {
+      "name": "Affirm",
+      "logo": "/logos/affirm.png",
+      "url": "https://nudgemyaffirmation.com",
+      "category": "life",
+      "blurb": "Affirm sends one affirmation a day and a gentle nudge to pause. These walkthroughs help you make it part of your routine."
+    },
+    "loop": {
+      "name": "Loop",
+      "logo": "/logos/loop.svg",
+      "url": "https://updatesonloop.com",
+      "category": "life",
+      "blurb": "Loop is a shared timeline that nudges your friends and family when you post an update. These walkthroughs help you start a loop and bring people in."
+    }
+  },
+  "articles": [
+    {
+      "app": "quote",
+      "slug": "set-up-for-success",
+      "title": "How to set up Quote for success",
+      "excerpt": "A 10-minute walkthrough that takes Quote from an empty pipeline to a CRM that tracks every deal and nudges you before one goes cold.",
+      "date": "2026-06-23",
+      "readMinutes": 5
+    }
+  ]
+}

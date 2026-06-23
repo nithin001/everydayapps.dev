@@ -33,6 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/guides/guides.css" />
 
+<!-- AUTO:jsonld:start -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +41,11 @@
   "name": "Guides — everydayapps",
   "url": "https://everydayapps.dev/guides/",
   "description": "Step-by-step how-to guides for every everyday app.",
-  "isPartOf": { "@type": "WebSite", "name": "everydayapps", "url": "https://everydayapps.dev/" },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "everydayapps",
+    "url": "https://everydayapps.dev/"
+  },
   "hasPart": [
     {
       "@type": "HowTo",
@@ -51,6 +56,7 @@
   ]
 }
 </script>
+<!-- AUTO:jsonld:end -->
 </head>
 
 <body>
@@ -70,16 +76,19 @@
       <h1>Get the most out of every app.</h1>
       <p>Short, practical walkthroughs — with screenshots of every step — for setting up and mastering our apps. New ones land here as we write them.</p>
       <nav class="by-app" aria-label="Browse guides by app">
+        <!-- AUTO:chips:start -->
         <a class="tag" href="/guides/quote/"><img class="tag__logo" src="/logos/quote.svg" alt="" />Quote guides →</a>
+        <!-- AUTO:chips:end -->
       </nav>
     </header>
 
     <div class="section-rule">
       <span class="l">All guides</span>
-      <span class="r">1 article</span>
+      <span class="r" data-auto="count">1 article</span>
     </div>
 
     <ul class="guide-list">
+      <!-- AUTO:cards:start -->
       <li>
         <a class="guide-card reveal" href="/guides/quote/set-up-for-success/" aria-label="Read: How to set up Quote for success">
           <div class="guide-card__meta">
@@ -93,6 +102,7 @@
           <span class="guide-card__go">Read the guide <span class="guide-card__arrow">→</span></span>
         </a>
       </li>
+      <!-- AUTO:cards:end -->
     </ul>
   </main>
 
