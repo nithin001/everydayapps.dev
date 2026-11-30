@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>everydayapps — apps that solve everyday problems</title>
-<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote, Affirm, and Queue. Each does one thing well and nudges you at the right moment." />
+<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote and Queue. Each does one thing well and nudges you at the right moment." />
 <meta name="theme-color" content="#f5f6f8" />
 <meta name="color-scheme" content="light" />
 <meta name="author" content="everydayapps" />
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="everydayapps" />
 <meta property="og:url" content="https://everydayapps.dev/" />
 <meta property="og:title" content="everydayapps — apps that solve everyday problems" />
-<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote, Affirm, and Queue. Each does one thing well and nudges you at the right moment." />
+<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote and Queue. Each does one thing well and nudges you at the right moment." />
 <meta property="og:image" content="https://everydayapps.dev/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
 <!-- twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="everydayapps — apps that solve everyday problems" />
-<meta name="twitter:description" content="Small apps that solve everyday problems, simply. Quote, Affirm, and Queue." />
+<meta name="twitter:description" content="Small apps that solve everyday problems, simply. Quote and Queue." />
 <meta name="twitter:image" content="https://everydayapps.dev/og-image.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,7 +48,6 @@
     --line:#e6e9ef;
     --line-strong:#d7dce4;
 
-    --affirm:#7c3aed;
     --loop:#b30e1c;
     --queue:#4338ca;
     --quote:#0e9f6e;
@@ -170,9 +169,6 @@
   .nudge__title{font-size:.92rem;font-weight:600;color:var(--card-ink);margin:0 0 6px;}
   .nudge__msg{font-size:1.02rem;line-height:1.4;color:var(--card-muted);margin:0;}
 
-  /* affirm: the affirmation reads as a quiet quote */
-  .affirmation{font-family:var(--display);font-weight:600;font-size:1.34rem;line-height:1.28;
-    letter-spacing:-.01em;color:var(--card-ink);margin:2px 0 0;}
 
   /* queue: the glanceable live number */
   .serving{display:flex;align-items:flex-end;gap:14px;margin-top:2px;}
@@ -207,11 +203,6 @@
   .nudge__arrow{transition:transform .22s cubic-bezier(.2,.7,.2,1);display:inline-block;}
   .nudge:hover .nudge__arrow,.nudge:focus-visible .nudge__arrow{transform:translateX(4px);}
 
-  /* affirm dark card */
-  .nudge--affirm{
-    --card-bg:#141c2e;--card-line:#283350;--card-ink:#eaecff;--card-muted:#b7bfe2;
-    --card-faint:#7e88ad;--card-rule:#283350;--accent:#cbb6ff;
-  }
   .nudge--queue{--accent:var(--queue);}
   .nudge--quote{--accent:var(--quote);}
 
@@ -261,7 +252,6 @@
       "description": "Small apps that solve everyday problems, simply.",
       "sameAs": [
         "https://whatiquoted.com",
-        "https://nudgemyaffirmation.com",
         "https://managemyqueue.com"
       ]
     },
@@ -365,38 +355,6 @@
         </a>
 
       </div>
-
-      <div class="deck-label reveal">
-        <span class="l">Life hacks</span>
-        <span class="r">Small daily nudges →</span>
-      </div>
-
-      <div class="deck">
-
-        <!-- AFFIRM -->
-        <a class="nudge nudge--affirm reveal" style="--i:1" href="https://nudgemyaffirmation.com" target="_blank" rel="noopener" aria-label="Open Affirm at nudgemyaffirmation.com">
-          <div class="nudge__head">
-            <span class="nudge__icon" aria-hidden="true">
-              <img src="/logos/affirm.png" alt="" width="40" height="40" />
-            </span>
-            <span>
-              <span class="nudge__app">Affirm</span>
-              <span class="nudge__sub">Daily affirmation</span>
-            </span>
-            <span class="nudge__time">7:02 AM</span>
-          </div>
-          <div class="nudge__body">
-            <p class="nudge__title">Take a breath. Here's today's.</p>
-            <p class="affirmation">“I'm allowed to begin again.”</p>
-            <span class="pill"><b>●</b> tap to affirm</span>
-          </div>
-          <div class="nudge__foot">
-            <span class="nudge__url">nudgemyaffirmation.com</span>
-            <span class="nudge__go">Open <span class="nudge__arrow">→</span></span>
-          </div>
-        </a>
-
-      </div>
     </section>
 
     <footer class="foot wrap">
@@ -406,7 +364,6 @@
       <ul class="foot__links reveal">
         <li><a href="/guides/">Guides</a></li>
         <li><a href="https://whatiquoted.com" target="_blank" rel="noopener">whatiquoted.com</a></li>
-        <li><a href="https://nudgemyaffirmation.com" target="_blank" rel="noopener">nudgemyaffirmation.com</a></li>
         <li><a href="https://managemyqueue.com" target="_blank" rel="noopener">managemyqueue.com</a></li>
       </ul>
       <p class="foot__fine">No trackers · no sign-up walls</p>

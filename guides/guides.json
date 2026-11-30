@@ -15,13 +15,6 @@
       "url": "https://managemyqueue.com",
       "category": "business",
       "blurb": "Queue is a take-a-number line that nudges people at 3, 2, and you're next. These walkthroughs help you set it up and run a smooth line."
-    },
-    "affirm": {
-      "name": "Affirm",
-      "logo": "/logos/affirm.png",
-      "url": "https://nudgemyaffirmation.com",
-      "category": "life",
-      "blurb": "Affirm sends one affirmation a day and a gentle nudge to pause. These walkthroughs help you make it part of your routine."
     }
   },
   "articles": [
