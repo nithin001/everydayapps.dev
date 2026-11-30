@@ -22,13 +22,6 @@
       "url": "https://nudgemyaffirmation.com",
       "category": "life",
       "blurb": "Affirm sends one affirmation a day and a gentle nudge to pause. These walkthroughs help you make it part of your routine."
-    },
-    "loop": {
-      "name": "Loop",
-      "logo": "/logos/loop.svg",
-      "url": "https://updatesonloop.com",
-      "category": "life",
-      "blurb": "Loop is a shared timeline that nudges your friends and family when you post an update. These walkthroughs help you start a loop and bring people in."
     }
   },
   "articles": [
