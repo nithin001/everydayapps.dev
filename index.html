@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>everydayapps — apps that solve everyday problems</title>
-<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote and Queue. Each does one thing well and nudges you at the right moment." />
+<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote, Queue and AI Ready for iPhone. Each does one thing well and nudges you at the right moment." />
 <meta name="theme-color" content="#f5f6f8" />
 <meta name="color-scheme" content="light" />
 <meta name="author" content="everydayapps" />
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="everydayapps" />
 <meta property="og:url" content="https://everydayapps.dev/" />
 <meta property="og:title" content="everydayapps — apps that solve everyday problems" />
-<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote and Queue. Each does one thing well and nudges you at the right moment." />
+<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote, Queue and AI Ready for iPhone. Each does one thing well and nudges you at the right moment." />
 <meta property="og:image" content="https://everydayapps.dev/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
 <!-- twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="everydayapps — apps that solve everyday problems" />
-<meta name="twitter:description" content="Small apps that solve everyday problems, simply. Quote and Queue." />
+<meta name="twitter:description" content="Small apps that solve everyday problems, simply. Quote, Queue and AI Ready for iPhone." />
 <meta name="twitter:image" content="https://everydayapps.dev/og-image.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,6 +51,7 @@
     --loop:#b30e1c;
     --queue:#4338ca;
     --quote:#0e9f6e;
+    --ai:#7c3aed;
 
     --maxw:1080px;
     /* "Legible by design": two faces — a legibility-engineered sans for all
@@ -205,6 +206,16 @@
 
   .nudge--queue{--accent:var(--queue);}
   .nudge--quote{--accent:var(--quote);}
+  .nudge--ai{--accent:var(--ai);}
+  .deck + .deck-label{margin-top:26px;}
+
+  /* ai ready: check results */
+  .checks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;}
+  .checks li{display:flex;align-items:center;gap:9px;font-size:.92rem;color:var(--card-muted);}
+  .checks b{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card-bg));
+    border-radius:6px;padding:4px 7px 3px;min-width:52px;text-align:center;}
+  .nudge__badge{display:block;height:36px;width:auto;}
 
   /* ---------- footer ---------- */
   .foot{border-top:1px solid var(--line);margin-top:34px;padding-block:34px 54px;}
@@ -252,7 +263,8 @@
       "description": "Small apps that solve everyday problems, simply.",
       "sameAs": [
         "https://whatiquoted.com",
-        "https://managemyqueue.com"
+        "https://managemyqueue.com",
+        "https://apps.apple.com/app/id6840873525"
       ]
     },
     {
@@ -261,6 +273,16 @@
       "url": "https://everydayapps.dev/",
       "name": "everydayapps",
       "description": "Small apps that solve everyday problems, simply.",
+      "publisher": { "@id": "https://everydayapps.dev/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "AI Ready: Check & Try",
+      "operatingSystem": "iOS 26 or later",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://apps.apple.com/app/id6840873525",
+      "description": "Checks whether your iPhone's built-in AI is working, shows how to fix it, and lets you try it on-device.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@id": "https://everydayapps.dev/#org" }
     }
   ]
@@ -287,7 +309,7 @@
         <li>One job, done well</li>
         <li>Nudges you in time</li>
         <li>No sign-up</li>
-        <li>No download</li>
+        <li>Web and iPhone</li>
       </ul>
     </section>
 
@@ -355,6 +377,41 @@
         </a>
 
       </div>
+
+      <div class="deck-label reveal">
+        <span class="l">iPhone apps</span>
+        <span class="r">On the App Store →</span>
+      </div>
+
+      <div class="deck">
+
+        <!-- AI READY -->
+        <a class="nudge nudge--ai reveal" style="--i:0" href="https://apps.apple.com/app/id6840873525" target="_blank" rel="noopener" aria-label="Download AI Ready on the App Store">
+          <div class="nudge__head">
+            <span class="nudge__icon" aria-hidden="true">
+              <img src="/logos/ai-ready.png" alt="" width="40" height="40" />
+            </span>
+            <span>
+              <span class="nudge__app">AI Ready</span>
+              <span class="nudge__sub">Check &amp; Try</span>
+            </span>
+            <span class="nudge__time">now</span>
+          </div>
+          <div class="nudge__body">
+            <p class="nudge__title">Apple Intelligence is ready.</p>
+            <p class="nudge__msg">Is your iPhone's AI actually on? Find out in one tap, fix it step by step, then try it offline.</p>
+            <ul class="checks">
+              <li><b>Ready</b> On-device AI</li>
+              <li><b>Ready</b> Writing Tools</li>
+            </ul>
+          </div>
+          <div class="nudge__foot">
+            <img class="nudge__badge" src="/logos/app-store-badge.svg" alt="Download on the App Store" width="108" height="36" />
+            <span class="nudge__go">Get it <span class="nudge__arrow">→</span></span>
+          </div>
+        </a>
+
+      </div>
     </section>
 
     <footer class="foot wrap">
@@ -365,6 +422,8 @@
         <li><a href="/guides/">Guides</a></li>
         <li><a href="https://whatiquoted.com" target="_blank" rel="noopener">whatiquoted.com</a></li>
         <li><a href="https://managemyqueue.com" target="_blank" rel="noopener">managemyqueue.com</a></li>
+        <li><a href="https://apps.apple.com/app/id6840873525" target="_blank" rel="noopener">AI Ready on the App Store</a></li>
+        <li><a href="/ai-ready/support/">AI Ready support</a></li>
       </ul>
       <p class="foot__fine">No trackers · no sign-up walls</p>
     </footer>
