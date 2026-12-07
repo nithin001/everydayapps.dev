@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Wind Trainer support — everydayapps</title>
+<meta name="description" content="Help for Wind Trainer: connecting a Bluetooth MIDI wind instrument, picking the right fingering, and how notes unlock." />
+<meta name="theme-color" content="#f5f6f8" />
+<meta name="color-scheme" content="light" />
+<meta name="author" content="everydayapps" />
+<link rel="canonical" href="https://everydayapps.dev/wind-trainer/support/" />
+<meta name="robots" content="index, follow" />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="everydayapps" />
+<meta property="og:url" content="https://everydayapps.dev/wind-trainer/support/" />
+<meta property="og:title" content="Wind Trainer support" />
+<meta property="og:description" content="Learn the notes on your Bluetooth MIDI wind instrument, one at a time." />
+<meta property="og:image" content="https://everydayapps.dev/og-image.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/guides/guides.css" />
+<style>.prose h2{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.12;letter-spacing:-.02em;color:var(--ink);margin:40px 0 12px;}.prose h2:first-child{margin-top:8px;}</style>
+</head>
+
+<body>
+  <header class="statusbar">
+    <div class="wrap statusbar__row">
+      <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><mask id="brand-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><circle cx="256" cy="256" r="256" fill="#fff"/><circle cx="426" cy="87" r="99" fill="#000"/></mask><circle cx="256" cy="256" r="256" fill="currentColor" mask="url(#brand-bite)"/><circle cx="426" cy="87" r="69" fill="#b30e1c"/></svg>everydayapps</a>
+      <nav class="statusbar__nav" aria-label="Primary">
+        <a href="/">Apps</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs measure" aria-label="Breadcrumb">
+      <a href="/">Apps</a>
+      <span class="sep">/</span>
+      <span class="here">Wind Trainer</span>
+    </nav>
+
+    <article class="article measure">
+      <header class="article-head">
+        <div class="article-head__meta">
+          <span class="tag"><img class="tag__logo" src="/logos/wind-trainer.png" alt="" />Wind Trainer</span>
+          <span class="date">Updated <time datetime="2026-12-07">Dec 7, 2026</time></span>
+        </div>
+        <h1>Wind Trainer support</h1>
+        <p class="standfirst">Wind Trainer teaches your fingers the notes on a Bluetooth MIDI wind instrument, one note at a time. Here’s how to connect, set it up for your instrument, and what the drill is doing.</p>
+      </header>
+
+      <hr class="article-rule" />
+
+      <div class="prose">
+        <h2>Connecting your instrument</h2>
+        <p>Turn on your instrument's Bluetooth, then tap <strong>Connect…</strong> in Wind Trainer and choose your instrument in the Bluetooth MIDI window. Allow Bluetooth when asked. Instruments connect through this window, not through your phone's Bluetooth settings. On the Mac, click <strong>Connect…</strong> the same way.</p>
+        <p>If it doesn't show up: make sure it isn't connected to another app or device, switch it off and on, and try again. If Bluetooth permission was refused, turn it on in <strong>Settings → Apps → Wind Trainer</strong> (on the Mac, <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>).</p>
+
+        <h2>Which instruments work</h2>
+        <p>Any wind instrument that sends MIDI over Bluetooth, such as the Artinoise re.corder, Carry-on DWI 2, Robkoo Clarii mini and Roland Aerophone. An Akai EWI works through a Bluetooth MIDI adapter. Pick yours in <strong>Settings → Instrument</strong>, or <strong>Another instrument</strong> if it isn't listed. A known instrument is picked for you when it connects.</p>
+
+        <h2>Picking the fingering</h2>
+        <p>In <strong>Settings → Fingering</strong>, choose what your instrument is set to: saxophone, baroque recorder, German recorder, or the DWI 2's own. Then open <strong>Settings → Fingering chart…</strong> and tap <strong>Check with my instrument</strong>: play G first, then each note as asked. Wind Trainer works out any octave or transposition, and shows any note that doesn't match the chart. Each fingering keeps its own progress.</p>
+
+        <h2>How notes unlock</h2>
+        <p>You start with B, A and G. A note is learned (green) when you find it within your target time on average, 1.5 seconds to start, after at least five tries. A wrong note adds time. When all your notes are green, the next one unlocks: C, then F, E, D and low C. Change the target time in Settings.</p>
+        <p>With <strong>Recover notes</strong> on (the default), the next note also waits until any note that has slipped is green again.</p>
+
+        <h2>"I played it but nothing happened"</h2>
+        <p>Very short notes, under about 0.15 seconds, are treated as passing notes between fingerings and don't count. Hold the note a moment. If the note shown on screen is different from what you meant, run the fingering check: your instrument may be set to a different fingering or octave.</p>
+
+        <h2>Notes only</h2>
+        <p>Turn on <strong>Notes only</strong> in Settings to hide the fingering and play each note from memory. The fingering appears if you play a wrong note or take more than three seconds.</p>
+
+        <h2>Sound</h2>
+        <p>Wind Trainer can play the notes for you, in a flute or reed voice that follows your breath: turn on <strong>Play the notes</strong> in Settings. It's off until you turn it on, since most instruments have their own sound.</p>
+
+        <h2>Requirements</h2>
+        <p>Wind Trainer runs on iPhone with iOS 26 or later, and on the Mac with macOS 26 or later. It needs a Bluetooth MIDI wind instrument. It's free, with no ads, no accounts and no in-app purchases.</p>
+
+        <h2>Privacy</h2>
+        <p>Wind Trainer collects no data. Read the <a href="/wind-trainer/privacy/">privacy policy</a>.</p>
+
+        <h2>Contact</h2>
+        <p>Something not covered here, or an instrument that doesn't work? Email <a href="mailto:hello@everydayapps.dev">hello@everydayapps.dev</a> with your instrument, its fingering setting, and your iPhone or Mac model.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot wrap">
+    <p class="foot__lead">Small things, made with care.</p>
+    <p class="foot__contact">Questions about Wind Trainer? — <a href="mailto:hello@everydayapps.dev">hello@everydayapps.dev</a></p>
+    <ul class="foot__links">
+      <li><a href="/">All apps</a></li>
+      <li><a href="/wind-trainer/privacy/">Privacy policy</a></li>
+    </ul>
+    <p class="foot__fine">Wind Trainer is published by Nithin Gunasekaran under everydayapps.</p>
+    <p class="foot__fine">No trackers · no sign-up walls</p>
+  </footer>
+</body>
+</html>
