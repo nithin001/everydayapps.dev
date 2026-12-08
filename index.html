@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>everydayapps — apps that solve everyday problems</title>
-<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote, Queue and AI Ready for iPhone. Each does one thing well and nudges you at the right moment." />
+<meta name="description" content="We build everyday apps — small apps that solve everyday problems, simply: Quote, Queue, plus AI Ready and Wind Trainer for iPhone. Each does one thing well and nudges you at the right moment." />
 <meta name="theme-color" content="#f5f6f8" />
 <meta name="color-scheme" content="light" />
 <meta name="author" content="everydayapps" />
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="everydayapps" />
 <meta property="og:url" content="https://everydayapps.dev/" />
 <meta property="og:title" content="everydayapps — apps that solve everyday problems" />
-<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote, Queue and AI Ready for iPhone. Each does one thing well and nudges you at the right moment." />
+<meta property="og:description" content="Small apps that solve everyday problems, simply: Quote, Queue, plus AI Ready and Wind Trainer for iPhone. Each does one thing well and nudges you at the right moment." />
 <meta property="og:image" content="https://everydayapps.dev/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -52,6 +52,7 @@
     --queue:#4338ca;
     --quote:#0e9f6e;
     --ai:#7c3aed;
+    --wind:#0891b2;
 
     --maxw:1080px;
     /* "Legible by design": two faces — a legibility-engineered sans for all
@@ -207,6 +208,7 @@
   .nudge--queue{--accent:var(--queue);}
   .nudge--quote{--accent:var(--quote);}
   .nudge--ai{--accent:var(--ai);}
+  .nudge--wind{--accent:var(--wind);}
   .deck + .deck-label{margin-top:26px;}
 
   /* ai ready: check results */
@@ -264,7 +266,8 @@
       "sameAs": [
         "https://whatiquoted.com",
         "https://managemyqueue.com",
-        "https://apps.apple.com/app/id6840873525"
+        "https://apps.apple.com/app/id6840873525",
+        "https://apps.apple.com/app/id6843993174"
       ]
     },
     {
@@ -282,6 +285,16 @@
       "applicationCategory": "UtilitiesApplication",
       "url": "https://apps.apple.com/app/id6840873525",
       "description": "Checks whether your iPhone's built-in AI is working, shows how to fix it, and lets you try it on-device.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://everydayapps.dev/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Wind Trainer: Fingering Drill",
+      "operatingSystem": "iOS, iPadOS, macOS",
+      "applicationCategory": "MusicApplication",
+      "url": "https://apps.apple.com/app/id6843993174",
+      "description": "Teaches your fingers the notes on a Bluetooth MIDI wind instrument, one note at a time, then has you play them from memory.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@id": "https://everydayapps.dev/#org" }
     }
@@ -379,7 +392,7 @@
       </div>
 
       <div class="deck-label reveal">
-        <span class="l">iPhone apps</span>
+        <span class="l">iPhone, iPad &amp; Mac apps</span>
         <span class="r">On the App Store →</span>
       </div>
 
@@ -411,6 +424,32 @@
           </div>
         </a>
 
+        <!-- WIND TRAINER -->
+        <a class="nudge nudge--wind reveal" style="--i:1" href="https://apps.apple.com/app/id6843993174" target="_blank" rel="noopener" aria-label="Download Wind Trainer on the App Store">
+          <div class="nudge__head">
+            <span class="nudge__icon" aria-hidden="true">
+              <img src="/logos/wind-trainer.png" alt="" width="40" height="40" />
+            </span>
+            <span>
+              <span class="nudge__app">Wind Trainer</span>
+              <span class="nudge__sub">Fingering Drill</span>
+            </span>
+            <span class="nudge__time">now</span>
+          </div>
+          <div class="nudge__body">
+            <p class="nudge__title">B4 learned. C5 unlocked.</p>
+            <p class="nudge__msg">Learn the notes on your Bluetooth wind synth, one at a time, then play them from memory. On iPhone, iPad and Mac.</p>
+            <ul class="checks">
+              <li><b>0.76 s</b> A4</li>
+              <li><b>New</b> C5</li>
+            </ul>
+          </div>
+          <div class="nudge__foot">
+            <img class="nudge__badge" src="/logos/app-store-badge.svg" alt="Download on the App Store" width="108" height="36" />
+            <span class="nudge__go">Get it <span class="nudge__arrow">→</span></span>
+          </div>
+        </a>
+
       </div>
     </section>
 
@@ -424,6 +463,8 @@
         <li><a href="https://managemyqueue.com" target="_blank" rel="noopener">managemyqueue.com</a></li>
         <li><a href="https://apps.apple.com/app/id6840873525" target="_blank" rel="noopener">AI Ready on the App Store</a></li>
         <li><a href="/ai-ready/support/">AI Ready support</a></li>
+        <li><a href="https://apps.apple.com/app/id6843993174" target="_blank" rel="noopener">Wind Trainer on the App Store</a></li>
+        <li><a href="/wind-trainer/support/">Wind Trainer support</a></li>
       </ul>
       <p class="foot__fine">No trackers · no sign-up walls</p>
     </footer>
